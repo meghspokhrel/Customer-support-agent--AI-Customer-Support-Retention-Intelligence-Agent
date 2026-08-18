@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090d">
+<title>OrionPulse — AI Customer Support & Retention Intelligence Agent</title>
+<meta name="description" content="OrionPulse AI Customer Support & Retention Intelligence Agent turns customer conversations, service signals and retention data into decisions, actions and measurable customer outcomes.">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="AI Customer Support & Retention Intelligence Agent | OrionPulse">
+<meta property="og:description" content="A digital customer-success intelligence team member for support, retention, escalation and customer growth.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://orionpulse.co.in/">
+<style>
+:root{
+ --bg:#f5f6f8;--surface:#fff;--surface2:#eef0f4;--surface3:#e7e9ee;--ink:#0d1016;
+ --muted:#6b717c;--line:#dfe2e8;--accent:#735cff;--accent2:#a08fff;--good:#13835a;
+ --warn:#b7791f;--danger:#c94c55;--blue:#3b82f6;--shadow:0 22px 70px rgba(12,16,28,.08);
+ --radius:18px;
+}
+[data-theme="dark"]{
+ --bg:#08090d;--surface:#101218;--surface2:#171a21;--surface3:#1d2129;--ink:#f5f6f8;
+ --muted:#969ca7;--line:#292e38;--accent:#907cff;--accent2:#b1a5ff;--shadow:0 24px 80px rgba(0,0,0,.34)
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.app{min-height:100vh;display:flex}.sidebar{width:258px;position:fixed;inset:0 auto 0 0;background:var(--surface);border-right:1px solid var(--line);padding:20px 13px;z-index:50;display:flex;flex-direction:column}
+.brand{display:flex;gap:11px;align-items:center;padding:8px 10px 22px}.orb{width:31px;height:31px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 0 7%,var(--accent2) 8% 33%,#3525c2 34% 100%);box-shadow:0 0 32px rgba(115,92,255,.35)}
+.brand strong{font-size:15px;letter-spacing:.13em}.brand small{display:block;color:var(--muted);font-size:8px;letter-spacing:.14em;margin-top:2px}
+.nav-label{font-size:8px;letter-spacing:.17em;color:var(--muted);padding:12px 10px 7px;text-transform:uppercase}.nav button{width:100%;text-align:left;background:transparent;padding:9px 10px;border-radius:10px;color:var(--muted);font-size:11px;margin:1px 0;transition:.18s}.nav button:hover,.nav button.active{background:var(--surface2);color:var(--ink)}.nav button.active{font-weight:750}
+.side-status{margin-top:auto;border-top:1px solid var(--line);padding:14px 10px;color:var(--muted);font-size:9px;line-height:1.6}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--good);margin-right:6px}
+.main{margin-left:258px;width:calc(100% - 258px)}.topbar{height:66px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(16px);display:flex;align-items:center;gap:14px;padding:0 28px;position:sticky;top:0;z-index:30}
+.workspace{font-size:11px;font-weight:750;white-space:nowrap}.workspace span{display:block;color:var(--muted);font-size:8px;letter-spacing:.14em;margin-top:2px}.search{flex:1;max-width:590px;margin:auto;position:relative}.search input{width:100%;border:1px solid var(--line);background:var(--surface2);border-radius:11px;padding:10px 42px 10px 14px;color:var(--ink);font-size:11px}.search kbd{position:absolute;right:9px;top:7px;border:1px solid var(--line);border-radius:6px;padding:3px 6px;color:var(--muted);font-size:8px}.top-actions{display:flex;gap:7px}.icon-btn,.ghost{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:10px}.icon-btn{width:36px}.accent{background:var(--ink);color:var(--bg);border-radius:10px;padding:10px 14px;font-size:10px;font-weight:750}.purple{background:var(--accent);color:#fff;border-radius:10px;padding:10px 14px;font-size:10px;font-weight:750}
+.content{padding:30px;max-width:1800px;margin:auto}.page{display:none}.page.active{display:block;animation:fade .24s ease}@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:8px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase;font-weight:800}.hero{display:flex;justify-content:space-between;gap:25px;align-items:flex-end;margin-bottom:22px}.hero h1,.section-title{font-size:clamp(28px,4vw,48px);line-height:1.02;letter-spacing:-.05em;margin:8px 0 9px}.hero p,.section-sub{color:var(--muted);font-size:12px;line-height:1.65;max-width:720px;margin:0}.actions{display:flex;gap:7px;flex-wrap:wrap}
+.grid{display:grid;gap:12px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.panel.pad{padding:19px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 19px 13px}.panel-head h2{font-size:14px;margin:0}.panel-head p{font-size:9px;color:var(--muted);margin:4px 0 0}.panel-body{padding:0 19px 19px}.stat{padding:16px}.stat .label{font-size:8px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;font-weight:750}.stat .value{font-size:25px;font-weight:800;letter-spacing:-.04em;margin:8px 0 4px}.stat .delta{font-size:9px;color:var(--good)}.stat .delta.warn{color:var(--warn)}.stat .delta.danger{color:var(--danger)}
+.badge{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:4px 7px;font-size:7px;font-weight:800;letter-spacing:.08em;color:var(--muted)}.badge.good{color:var(--good);border-color:color-mix(in srgb,var(--good) 28%,var(--line))}.badge.warn{color:var(--warn)}.badge.danger{color:var(--danger)}.badge.blue{color:var(--blue)}
+.list{display:grid;gap:8px}.row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}.row-main{min-width:0}.row-title{font-size:10px;font-weight:750}.row-sub{font-size:8px;color:var(--muted);margin-top:3px;line-height:1.5}.bar{height:6px;background:var(--surface3);border-radius:99px;overflow:hidden;margin-top:7px}.bar i{display:block;height:100%;width:50%;background:var(--accent);border-radius:inherit}.signal{padding:13px 14px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;background:var(--surface2);margin-top:8px}.signal b{font-size:10px}.signal p{font-size:9px;color:var(--muted);line-height:1.6;margin:5px 0 9px}
+.chart-wrap{padding:0 19px 18px}.chart{width:100%;height:230px}.chart .gridline{stroke:var(--line);stroke-width:1}.chart .area{fill:color-mix(in srgb,var(--accent) 10%,transparent)}.chart .line{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.hero-shell{padding:22px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(135deg,var(--surface),var(--surface2));box-shadow:var(--shadow);position:relative;overflow:hidden}.hero-shell:after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,var(--accent),transparent 68%);opacity:.11;right:-100px;top:-120px}
+.score-ring{width:126px;height:126px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) 0 91%,var(--surface3) 91%);position:relative}.score-ring:after{content:"";position:absolute;inset:10px;background:var(--surface);border-radius:50%}.score-ring strong{position:relative;z-index:2;font-size:25px}
+.table{width:100%;border-collapse:collapse}.table th,.table td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);font-size:9px}.table th{font-size:7px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.table td strong{font-size:9px}
+.chat{display:flex;flex-direction:column;min-height:540px}.chat-messages{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1;max-height:470px;overflow:auto}.msg{max-width:80%;padding:11px 13px;border-radius:13px;font-size:10px;line-height:1.65}.msg.ai{background:var(--surface2);align-self:flex-start}.msg.user{background:var(--ink);color:var(--bg);align-self:flex-end}.chat-input{display:flex;gap:7px;padding:12px;border-top:1px solid var(--line)}.chat-input input{flex:1;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:10px;padding:11px;font-size:10px}
+.controls{display:grid;gap:13px}.control label{display:flex;justify-content:space-between;font-size:9px;color:var(--muted)}.slider{width:100%;accent-color:var(--accent)}.metric-big{font-size:34px;font-weight:850;letter-spacing:-.05em}.timeline{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-top:13px}.step{padding:10px;border:1px solid var(--line);border-radius:11px;background:var(--surface2)}.step small{display:block;font-size:7px;color:var(--muted);letter-spacing:.1em}.step b{display:block;font-size:9px;margin-top:5px}
+.drawer{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;z-index:80}.drawer.open{display:block}.drawer-panel{position:absolute;right:0;top:0;bottom:0;width:min(520px,94vw);background:var(--surface);border-left:1px solid var(--line);padding:24px;overflow:auto;box-shadow:-25px 0 80px rgba(0,0,0,.18)}.close{float:right;background:var(--surface2);border:1px solid var(--line);border-radius:9px;padding:7px 10px}
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.46);display:none;place-items:center;z-index:90}.modal-backdrop.open{display:grid}.modal{width:min(620px,92vw);max-height:85vh;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+.command{position:fixed;left:50%;top:90px;transform:translateX(-50%);width:min(620px,92vw);background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 30px 100px rgba(0,0,0,.25);z-index:100;display:none;overflow:hidden}.command.open{display:block}.command input{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);padding:15px;font-size:11px}.commands button{width:100%;text-align:left;background:transparent;padding:12px 15px;font-size:10px}.commands button:hover{background:var(--surface2)}
+.toast{position:fixed;right:22px;bottom:22px;background:var(--ink);color:var(--bg);padding:11px 14px;border-radius:11px;font-size:9px;opacity:0;transform:translateY(10px);pointer-events:none;transition:.2s;z-index:120}.toast.show{opacity:1;transform:none}
+.mobile-menu{display:none}.footer{margin-top:45px;padding:28px 0 10px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:8px}.footer strong{color:var(--ink);letter-spacing:.12em}
+@media(max-width:1100px){.four{grid-template-columns:repeat(2,1fr)}.three{grid-template-columns:1fr 1fr}.sidebar{width:225px}.main{margin-left:225px;width:calc(100% - 225px)}.timeline{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.sidebar{transform:translateX(-100%);transition:.2s;width:270px}.sidebar.open{transform:none}.main{margin-left:0;width:100%}.topbar{padding:0 14px}.workspace{display:none}.mobile-menu{display:block;background:var(--surface2);border:1px solid var(--line);border-radius:9px;padding:8px 10px}.content{padding:18px}.hero{align-items:flex-start;flex-direction:column}.hero h1,.section-title{font-size:34px}.two,.three,.four{grid-template-columns:1fr}.timeline{grid-template-columns:1fr 1fr}.search{max-width:none}.search input{font-size:10px}.footer{flex-direction:column}.panel{border-radius:15px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="orb"></div><div><strong>ORIONPULSE</strong><small>AI WORKFORCE</small></div></div>
+  <nav class="nav">
+    <div class="nav-label">Command</div>
+    <button class="active" data-page="command">◈ <span>Command Center</span></button>
+    <button data-page="customers">◎ <span>Customer Intelligence</span></button>
+    <button data-page="conversations">◌ <span>Conversation Intelligence</span></button>
+    <button data-page="retention">↗ <span>Retention Intelligence</span></button>
+    <button data-page="journeys">⌁ <span>Customer Journeys</span></button>
+    <button data-page="escalations">! <span>Escalations</span></button>
+    <div class="nav-label">AI Systems</div>
+    <button data-page="copilot">✦ <span>Support Copilot</span></button>
+    <button data-page="sentiment">◐ <span>Sentiment & Intent</span></button>
+    <button data-page="health">◉ <span>Customer Health</span></button>
+    <button data-page="opportunities">◇ <span>Save & Expansion</span></button>
+    <button data-page="decisions">✓ <span>Decision Center</span></button>
+    <div class="nav-label">Operations</div>
+    <button data-page="knowledge">▤ <span>Knowledge Center</span></button>
+    <button data-page="automation">⌁ <span>Automations</span></button>
+    <button data-page="reports">▤ <span>Reports</span></button>
+    <button data-page="sources">⇄ <span>Data Sources</span></button>
+    <button data-page="agents">◉ <span>Agent Control</span></button>
+    <button data-page="analyst">✧ <span>Ask OrionPulse</span></button>
+  </nav>
+  <div class="side-status"><span class="dot"></span>Demo environment online<br>Trust layer active · Human approval supported</div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+  <button class="mobile-menu" onclick="toggleSidebar()">☰</button>
+  <div class="workspace">CUSTOMER OPERATIONS <span>SUPPORT + RETENTION INTELLIGENCE</span></div>
+  <div class="search"><input id="globalSearch" placeholder="Search customers, conversations, risks, signals..." aria-label="Global search"><kbd>⌘ K</kbd></div>
+  <div class="top-actions"><button class="icon-btn" id="themeBtn" title="Toggle theme">◐</button><button class="icon-btn" onclick="showToast('No critical notifications in Demo Mode')" title="Notifications">•</button></div>
+</header>
+
+<section class="content">
+
+<div class="page active" id="page-command">
+  <div class="hero-shell">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">OrionPulse / Customer Support & Retention Intelligence</div>
+        <h1>Every customer signal.<br>Understood before it becomes a problem.</h1>
+        <p>The AI Customer Support & Retention Intelligence Agent listens across conversations, support activity, customer health and business outcomes — then turns signals into decisions, actions, approvals and learning.</p>
+      </div>
+      <div class="actions"><button class="purple" onclick="navigate('copilot')">Open Support Copilot</button><button class="ghost" onclick="generateBrief()">Generate Customer Brief</button></div>
+    </div>
+    <div class="grid four">
+      <div class="panel stat"><div class="label">Customer Health</div><div class="value">87 / 100</div><div class="delta">↑ 3.4 pts this month</div></div>
+      <div class="panel stat"><div class="label">Retention</div><div class="value">91.2%</div><div class="delta">↑ 1.8% vs prior period</div></div>
+      <div class="panel stat"><div class="label">At-Risk Revenue</div><div class="value">₹18.4L</div><div class="delta danger">12 accounts require review</div></div>
+      <div class="panel stat"><div class="label">First Response</div><div class="value">3m 42s</div><div class="delta">↓ 21% faster</div></div>
+    </div>
+  </div>
+
+  <div class="grid two" style="margin-top:13px">
+    <div class="panel">
+      <div class="panel-head"><div><h2>Customer health trajectory</h2><p>Composite health index · demo business</p></div><span class="badge good">HEALTHY</span></div>
+      <div class="chart-wrap"><svg class="chart" viewBox="0 0 800 255" preserveAspectRatio="none"><g class="gridline"><line x1="20" y1="45" x2="780" y2="45"/><line x1="20" y1="100" x2="780" y2="100"/><line x1="20" y1="155" x2="780" y2="155"/><line x1="20" y1="210" x2="780" y2="210"/></g><path class="area" d="M20 192 L88 185 L156 171 L224 178 L292 155 L360 146 L428 128 L496 137 L564 112 L632 95 L700 82 L780 62 L780 230 L20 230Z"/><path class="line" d="M20 192 L88 185 L156 171 L224 178 L292 155 L360 146 L428 128 L496 137 L564 112 L632 95 L700 82 L780 62"/></svg></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><div><h2>Priority signals</h2><p>Signals detected by the intelligence layer</p></div><button class="ghost" onclick="navigate('decisions')">Open decisions</button></div>
+      <div class="panel-body">
+        <div class="signal" style="border-left-color:var(--danger)"><b>12 accounts entering retention risk</b><p>Usage declined and unresolved support friction increased over the last 14 days. Estimated exposure ₹18.4L.</p><button class="ghost" onclick="navigate('retention')">Review risk</button></div>
+        <div class="signal"><b>28 customers show expansion intent</b><p>Conversation themes indicate demand for higher plans, additional seats or adjacent services.</p><button class="ghost" onclick="navigate('opportunities')">Explore</button></div>
+        <div class="signal" style="border-left-color:var(--warn)"><b>Support backlog is concentrating</b><p>18% of open tickets are responsible for 61% of projected customer effort.</p><button class="ghost" onclick="navigate('escalations')">Investigate</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:13px;padding:20px">
+    <div class="eyebrow">Operating principle</div>
+    <h2 style="font-size:22px;letter-spacing:-.03em;margin:8px 0">SIGNAL → UNDERSTANDING → DECISION → ACTION → OUTCOME → LEARNING</h2>
+    <p style="font-size:10px;color:var(--muted);line-height:1.7;max-width:900px">This system is designed to feel like a digital customer-success team member — not a chatbot, not a ticket inbox and not a static dashboard. Every important intelligence card connects evidence to a recommended next step, approval state and measurable outcome.</p>
+  </div>
+</div>
+
+<div class="page" id="page-customers">
+  <div class="eyebrow">Intelligence / Customers</div><h1 class="section-title">Customer Intelligence</h1><p class="section-sub">Understand who is healthy, who is drifting, who needs intervention and where customer value can expand.</p>
+  <div class="grid four" style="margin-top:18px">
+    <div class="panel stat"><div class="label">Healthy</div><div class="value">72%</div><div class="delta">Strong engagement</div></div>
+    <div class="panel stat"><div class="label">Monitor</div><div class="value">19%</div><div class="delta warn">Early warning signals</div></div>
+    <div class="panel stat"><div class="label">At Risk</div><div class="value">6%</div><div class="delta danger">Intervention recommended</div></div>
+    <div class="panel stat"><div class="label">Critical</div><div class="value">3%</div><div class="delta danger">Human review required</div></div>
+  </div>
+  <div class="grid two" style="margin-top:13px">
+    <div class="panel"><div class="panel-head"><div><h2>Customer segments</h2><p>Value + engagement + service friction</p></div></div><div class="panel-body">
+      <div class="row"><div class="row-main"><div class="row-title">Strategic / Enterprise</div><div class="row-sub">14.2% of accounts · 58% of revenue</div><div class="bar"><i style="width:94%"></i></div></div><span class="badge good">STRONG</span></div>
+      <div class="row"><div class="row-main"><div class="row-title">Growth</div><div class="row-sub">22.8% · 21% of revenue</div><div class="bar"><i style="width:78%"></i></div></div><span class="badge good">HEALTHY</span></div>
+      <div class="row"><div class="row-main"><div class="row-title">Monitor</div><div class="row-sub">19.0% · rising support friction</div><div class="bar"><i style="width:54%"></i></div></div><span class="badge warn">WATCH</span></div>
+      <div class="row"><div class="row-main"><div class="row-title">At Risk</div><div class="row-sub">6.0% · ₹18.4L modeled exposure</div><div class="bar"><i style="width:31%"></i></div></div><span class="badge danger">ACTION</span></div>
+    </div></div>
+    <div class="panel"><div class="panel-head"><div><h2>Top customer signals</h2><p>Evidence-backed account intelligence</p></div></div><div class="panel-body">
+      <div class="signal" style="border-left-color:var(--danger)"><b>Usage drop + unresolved issue</b><p>Strongest combined churn signal across the current customer base.</p><button class="ghost" onclick="openInsight('Retention signal','Usage fell 23% while two support issues remained unresolved for more than 72 hours. Recommended: proactive customer-success intervention.')">Inspect evidence</button></div>
+      <div class="signal"><b>Positive product feedback</b><p>Customers mentioning workflow efficiency show higher renewal and expansion intent.</p></div>
+      <div class="signal" style="border-left-color:var(--good)"><b>Expansion intent detected</b><p>Conversation language suggests plan upgrades, more seats and adjacent service demand.</p></div>
+    </div></div>
+  </div>
+</div>
+
+<div class="page" id="page-conversations">
+  <div class="eyebrow">Intelligence / Conversations</div><h1 class="section-title">Conversation Intelligence</h1><p class="section-sub">Transform customer messages into intent, sentiment, friction, urgency, retention risk and opportunity signals.</p>
+  <div class="grid two" style="margin-top:18px">
+    <div class="panel"><div class="panel-head"><div><h2>Live conversation queue</h2><p>Demo conversations awaiting intelligence</p></div><span class="badge good">AI MONITORING</span></div><div class="panel-body">
+      <div class="row"><div class="row-main"><div class="row-title">“We've had this issue three times…”</div><div class="row-sub">Enterprise · frustration · repeat issue · high value</div></div><span class="badge danger">ESCALATE</span></div>
+      <div class="row"><div class="row-main"><div class="row-title">“Can we add more team members?”</div><div class="row-sub">Growth account · expansion intent · positive sentiment</div></div><span class="badge good">EXPANSION</span></div>
+      <div class="row"><div class="row-main"><div class="row-title">“How do I change our billing cycle?”</div><div class="row-sub">Standard · billing intent · neutral</div></div><span class="badge blue">RESOLVE</span></div>
+      <div class="row"><div class="row-main"><div class="row-title">“Thinking about cancelling next month.”</div><div class="row-sub">High-value · churn language · urgency high</div></div><span class="badge danger">SAVE</span></div>
+    </div></div>
+    <div class="panel pad"><div class="eyebrow">AI extraction</div><div class="metric-big">94.7%</div><p style="font-size:10px;color:var(--muted)">Demo intent classification confidence across recent conversations.</p>
+      <div class="signal"><b>Intent</b><p>Support request · billing · product issue · cancellation · expansion</p></div>
+      <div class="signal"><b>Emotion</b><p>Frustration, urgency and satisfaction are treated as signals — not assumptions.</p></div>
+      <div class="signal"><b>Actionability</b><p>High-confidence signals can create tasks, routing or approved workflows.</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="page-retention">
+  <div class="eyebrow">Intelligence / Retention</div><h1 class="section-title">Retention Intelligence</h1><p class="section-sub">Detect churn risk early, identify why it is happening and prioritize the intervention with the highest customer-value impact.</p>
+  <div class="grid three" style="margin-top:18px">
+    <div class="panel insight"><span class="badge danger">HIGH PRIORITY</span><div class="big" style="font-size:31px;font-weight:850;margin-top:12px">₹18.4L</div><h3>Revenue at risk</h3><p style="font-size:9px;color:var(--muted);line-height:1.6">12 accounts combine declining engagement, unresolved friction and lower usage.</p><button class="purple" onclick="createAction('Launch retention intervention for 12 at-risk accounts')">Create intervention</button></div>
+    <div class="panel insight"><span class="badge warn">EARLY SIGNAL</span><div class="big" style="font-size:31px;font-weight:850;margin-top:12px">31</div><h3>Accounts to monitor</h3><p style="font-size:9px;color:var(--muted);line-height:1.6">Signals are not yet severe enough for churn classification, but engagement is weakening.</p><button class="ghost" onclick="openInsight('Early retention signals','Monitor accounts where usage, support effort, product adoption and customer sentiment move together in a negative direction.')">Review model</button></div>
+    <div class="panel insight"><span class="badge good">POSITIVE</span><div class="big" style="font-size:31px;font-weight:850;margin-top:12px">28</div><h3>Expansion candidates</h3><p style="font-size:9px;color:var(--muted);line-height:1.6">Customers showing positive product value and clear expansion language.</p><button class="ghost" onclick="navigate('opportunities')">Open opportunities</button></div>
+  </div>
+  <div class="panel" style="margin-top:13px;padding:19px"><div class="eyebrow">Retention reasoning model</div><div class="timeline">
+    <div class="step"><small>01</small><b>Signal</b></div><div class="step"><small>02</small><b>Evidence</b></div><div class="step"><small>03</small><b>Root Cause</b></div><div class="step"><small>04</small><b>Intervention</b></div><div class="step"><small>05</small><b>Approval</b></div><div class="step"><small>06</small><b>Outcome</b></div>
+  </div><p style="font-size:9px;color:var(--muted);margin:13px 0 0">The system should not immediately recommend a discount or cancellation response. It first checks likely causes such as unresolved support friction, poor adoption, product mismatch, service delays, pricing concerns, competitor pressure or changing customer needs.</p></div>
+</div>
+
+<div class="page" id="page-journeys">
+  <div class="eyebrow">Intelligence / Journeys</div><h1 class="section-title">Customer Journey Intelligence</h1><p class="section-sub">See where customers experience friction — from first contact through onboarding, support, renewal and expansion.</p>
+  <div class="panel" style="margin-top:18px;padding:20px"><div class="timeline">
+    <div class="step"><small>01</small><b>Discover</b><span class="badge good" style="margin-top:7px">92%</span></div>
+    <div class="step"><small>02</small><b>Onboard</b><span class="badge good" style="margin-top:7px">88%</span></div>
+    <div class="step"><small>03</small><b>Adopt</b><span class="badge warn" style="margin-top:7px">76%</span></div>
+    <div class="step"><small>04</small><b>Support</b><span class="badge danger" style="margin-top:7px">68%</span></div>
+    <div class="step"><small>05</small><b>Renew</b><span class="badge good" style="margin-top:7px">91%</span></div>
+    <div class="step"><small>06</small><b>Expand</b><span class="badge good" style="margin-top:7px">63%</span></div>
+  </div></div>
+  <div class="grid two" style="margin-top:13px"><div class="panel pad"><div class="eyebrow">Largest friction point</div><h2 style="font-size:20px">Support → Adoption</h2><p style="font-size:10px;color:var(--muted);line-height:1.7">Customers who contact support repeatedly during the first 45 days show materially weaker adoption. The agent recommends proactive onboarding interventions rather than waiting for renewal risk.</p><button class="accent" onclick="createAction('Create proactive onboarding intervention')">Create action</button></div><div class="panel pad"><div class="eyebrow">Opportunity</div><h2 style="font-size:20px">Support conversations can become product intelligence.</h2><p style="font-size:10px;color:var(--muted);line-height:1.7">Cluster repeated questions and friction themes to identify knowledge gaps, product improvements and customer education opportunities.</p><button class="ghost" onclick="navigate('knowledge')">Open knowledge center</button></div></div>
+</div>
+
+<div class="page" id="page-escalations">
+  <div class="eyebrow">Operations / Escalations</div><h1 class="section-title">Escalation Intelligence</h1><p class="section-sub">Route the right issue to the right human or AI agent with context, evidence and approval requirements.</p>
+  <div class="panel" style="margin-top:18px;overflow:hidden"><table class="table"><thead><tr><th>Customer</th><th>Signal</th><th>Priority</th><th>Owner</th><th>Next action</th></tr></thead><tbody>
+    <tr><td><strong>Northstar Labs</strong></td><td>Repeat outage complaint</td><td><span class="badge danger">CRITICAL</span></td><td>Human CS</td><td><button class="ghost" onclick="openInsight('Northstar escalation','High-value customer, repeat issue and negative sentiment. Human approval required before any compensation or commercial action.')">Review</button></td></tr>
+    <tr><td><strong>Meadow Commerce</strong></td><td>Cancellation language</td><td><span class="badge danger">HIGH</span></td><td>Retention Agent</td><td><button class="ghost" onclick="createAction('Retention call for Meadow Commerce')">Create task</button></td></tr>
+    <tr><td><strong>Atlas Studio</strong></td><td>Billing dispute</td><td><span class="badge warn">MEDIUM</span></td><td>Billing Agent</td><td><button class="ghost" onclick="openInsight('Billing escalation','Verify invoice facts and policy before sending a response. Do not invent account or payment information.')">Inspect</button></td></tr>
+  </tbody></table></div>
+</div>
+
+<div class="page" id="page-copilot">
+  <div class="eyebrow">AI System / Support Copilot</div><h1 class="section-title">Support Copilot</h1><p class="section-sub">Draft responses, summarize conversations, surface customer context and recommend the next best action — with human approval where required.</p>
+  <div class="grid two" style="margin-top:18px">
+    <div class="panel chat"><div class="panel-head"><div><h2>Customer conversation</h2><p>Demo conversation · Northstar Labs</p></div><span class="badge danger">ESCALATION SIGNAL</span></div><div class="chat-messages" id="copilotMessages">
+      <div class="msg user">We've had this issue three times and nobody has fixed it. We're considering moving to another provider.</div>
+      <div class="msg ai"><b>Detected:</b> high frustration + repeat issue + churn language.<br><br><b>Recommended:</b> acknowledge the experience, verify the incident history, route to a human owner and prepare a retention-risk summary. Avoid promising compensation without approval.</div>
+    </div><div class="chat-input"><input id="copilotInput" placeholder="Draft a response or ask for next-best action..." onkeydown="if(event.key==='Enter')copilotAsk()"><button class="purple" onclick="copilotAsk()">Generate</button></div></div>
+    <div class="panel pad"><div class="eyebrow">Customer context</div><h2 style="font-size:20px">Northstar Labs</h2><div class="grid two" style="margin-top:12px"><div class="stat"><div class="label">Health</div><div class="value">42</div><div class="delta danger">Declining</div></div><div class="stat"><div class="label">Value</div><div class="value">₹4.8L</div><div class="delta">High-value account</div></div></div>
+      <div class="signal" style="border-left-color:var(--danger)"><b>Evidence</b><p>3 support contacts · 1 unresolved issue · usage down 23% · negative sentiment.</p></div>
+      <div class="signal"><b>Human approval</b><p>Required for refunds, credits, pricing exceptions, cancellation handling or external commitments.</p></div>
+      <button class="accent" onclick="createAction('Human review: Northstar Labs')">Create human review</button>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="page-sentiment">
+  <div class="eyebrow">AI System / Language Intelligence</div><h1 class="section-title">Sentiment & Intent</h1><p class="section-sub">A customer does not always say “I am at risk.” The intelligence layer looks for patterns in language, behavior and context.</p>
+  <div class="grid four" style="margin-top:18px">
+    <div class="panel stat"><div class="label">Positive</div><div class="value">64%</div><div class="delta">↑ 5%</div></div>
+    <div class="panel stat"><div class="label">Neutral</div><div class="value">25%</div><div class="delta">Stable</div></div>
+    <div class="panel stat"><div class="label">Frustrated</div><div class="value">8%</div><div class="delta warn">Watch clusters</div></div>
+    <div class="panel stat"><div class="label">Critical</div><div class="value">3%</div><div class="delta danger">Human review</div></div>
+  </div>
+  <div class="grid two" style="margin-top:13px"><div class="panel pad"><div class="eyebrow">Top intents</div><div class="list" style="margin-top:8px">
+    <div class="row"><div class="row-title">Product issue</div><span class="badge">31%</span></div><div class="row"><div class="row-title">How-to / education</div><span class="badge">24%</span></div><div class="row"><div class="row-title">Billing</div><span class="badge">15%</span></div><div class="row"><div class="row-title">Cancellation / churn</div><span class="badge danger">7%</span></div><div class="row"><div class="row-title">Expansion</div><span class="badge good">6%</span></div>
+  </div></div><div class="panel pad"><div class="eyebrow">Trust layer</div><h2 style="font-size:18px">Evidence before escalation.</h2><p style="font-size:10px;color:var(--muted);line-height:1.7">Confidence, evidence, unknowns, data freshness and action status should be visible. The frontend never exposes hidden model reasoning or secrets.</p><div class="signal"><b>Confidence · 92%</b><p>Supported by conversation language + account history + support events.</p></div></div></div>
+</div>
+
+<div class="page" id="page-health">
+  <div class="eyebrow">AI System / Health Model</div><h1 class="section-title">Customer Health Engine</h1><p class="section-sub">A composite health model combines engagement, adoption, support friction, sentiment, value and renewal context.</p>
+  <div class="grid two" style="margin-top:18px"><div class="panel pad" style="display:flex;gap:25px;align-items:center"><div class="score-ring"><strong>87</strong></div><div><div class="eyebrow">Portfolio health</div><h2 style="font-size:22px;margin:7px 0">Healthy with localized risk</h2><p style="font-size:10px;color:var(--muted);line-height:1.6">Most customers are healthy. Risk is concentrated in a small set of high-value accounts.</p></div></div>
+  <div class="panel pad"><div class="eyebrow">Model components</div><div class="list" style="margin-top:8px"><div class="row"><span class="row-title">Product adoption</span><span class="badge good">89</span></div><div class="row"><span class="row-title">Support experience</span><span class="badge warn">74</span></div><div class="row"><span class="row-title">Engagement</span><span class="badge good">91</span></div><div class="row"><span class="row-title">Sentiment</span><span class="badge good">86</span></div><div class="row"><span class="row-title">Renewal confidence</span><span class="badge good">90</span></div></div></div></div>
+</div>
+
+<div class="page" id="page-opportunities">
+  <div class="eyebrow">AI System / Customer Growth</div><h1 class="section-title">Save & Expansion Engine</h1><p class="section-sub">Protect customer value and discover expansion opportunities from the same intelligence layer.</p>
+  <div class="grid three" style="margin-top:18px">
+    <div class="panel insight"><span class="badge danger">SAVE</span><div style="font-size:30px;font-weight:850;margin-top:11px">₹18.4L</div><h3>Retention intervention</h3><p>12 accounts show combined risk signals.</p><button class="purple" onclick="createAction('Launch retention intervention')">Create action</button></div>
+    <div class="panel insight"><span class="badge good">EXPAND</span><div style="font-size:30px;font-weight:850;margin-top:11px">₹9.6L</div><h3>Expansion potential</h3><p>28 customers show product value and expansion language.</p><button class="accent" onclick="createAction('Create expansion review queue')">Create action</button></div>
+    <div class="panel insight"><span class="badge blue">EDUCATE</span><div style="font-size:30px;font-weight:850;margin-top:11px">42</div><h3>Proactive education</h3><p>Repeated questions suggest onboarding and knowledge opportunities.</p><button class="ghost" onclick="navigate('knowledge')">Open themes</button></div>
+  </div>
+</div>
+
+<div class="page" id="page-decisions">
+  <div class="eyebrow">Command / Decisions</div><h1 class="section-title">Decision Center</h1><p class="section-sub">Convert customer intelligence into accountable actions with evidence, approval and outcome tracking.</p>
+  <div class="list" style="margin-top:18px">
+    <div class="panel pad"><span class="badge danger">HIGH IMPACT</span><h2 style="font-size:17px">Intervene with 12 high-value at-risk accounts.</h2><p style="font-size:10px;color:var(--muted);line-height:1.6">Evidence: declining usage + unresolved support friction + negative conversation signals. Confidence 91%. Human approval recommended.</p><button class="purple" onclick="createAction('Approve retention intervention for 12 accounts')">Approve & create action</button> <button class="ghost" onclick="openInsight('Decision evidence','The model recommends intervention because multiple independent signals align. It does not assume churn from sentiment alone.')">Review evidence</button></div>
+    <div class="panel pad"><span class="badge good">GROWTH</span><h2 style="font-size:17px">Create expansion review queue for 28 customers.</h2><p style="font-size:10px;color:var(--muted);line-height:1.6">Evidence: positive value signals + higher usage + expansion language. Human owner should validate commercial suitability.</p><button class="accent" onclick="createAction('Create expansion review queue')">Create action</button></div>
+    <div class="panel pad"><span class="badge warn">OPERATIONS</span><h2 style="font-size:17px">Resolve the support backlog concentration.</h2><p style="font-size:10px;color:var(--muted);line-height:1.6">18% of open cases represent 61% of projected customer effort.</p><button class="ghost" onclick="createAction('Prioritize support backlog concentration')">Prioritize</button></div>
+  </div>
+</div>
+
+<div class="page" id="page-knowledge">
+  <div class="eyebrow">Operations / Knowledge</div><h1 class="section-title">Knowledge Center</h1><p class="section-sub">Turn recurring customer questions and resolution patterns into an improving knowledge system.</p>
+  <div class="grid two" style="margin-top:18px"><div class="panel pad"><div class="eyebrow">Top knowledge gaps</div><div class="list" style="margin-top:8px"><div class="row"><div><div class="row-title">Billing cycle changes</div><div class="row-sub">147 conversations · 23% unresolved on first response</div></div><span class="badge danger">GAP</span></div><div class="row"><div><div class="row-title">Team member permissions</div><div class="row-sub">98 conversations · high repeat volume</div></div><span class="badge warn">UPDATE</span></div><div class="row"><div><div class="row-title">Advanced workflow setup</div><div class="row-sub">76 conversations · strong expansion relevance</div></div><span class="badge good">OPPORTUNITY</span></div></div></div>
+  <div class="panel pad"><div class="eyebrow">AI knowledge action</div><h2 style="font-size:19px">Create a new help article cluster.</h2><p style="font-size:10px;color:var(--muted);line-height:1.7">The agent can prepare article outlines from recurring questions, but publication should remain human-approved.</p><button class="accent" onclick="createAction('Draft knowledge article cluster')">Draft articles</button></div></div>
+</div>
+
+<div class="page" id="page-automation">
+  <div class="eyebrow">Operations / Automation</div><h1 class="section-title">Customer Operations Automations</h1><p class="section-sub">Orchestrate support, retention and customer-success workflows without exposing credentials in the frontend.</p>
+  <div class="grid three" style="margin-top:18px">
+    <div class="panel pad"><span class="badge good">ACTIVE · DEMO</span><h2 style="font-size:17px">At-risk routing</h2><p style="font-size:9px;color:var(--muted);line-height:1.6">Health drop → evidence check → retention task → human approval.</p><button class="ghost" onclick="toggleAutomation(this,'At-risk routing')">Pause</button></div>
+    <div class="panel pad"><span class="badge good">ACTIVE · DEMO</span><h2 style="font-size:17px">Escalation routing</h2><p style="font-size:9px;color:var(--muted);line-height:1.6">Critical intent → priority classification → owner assignment → audit event.</p><button class="ghost" onclick="toggleAutomation(this,'Escalation routing')">Pause</button></div>
+    <div class="panel pad"><span class="badge">READY</span><h2 style="font-size:17px">Post-resolution follow-up</h2><p style="font-size:9px;color:var(--muted);line-height:1.6">Resolution → satisfaction signal → follow-up task → learning event.</p><button class="accent" onclick="createAction('Activate post-resolution follow-up')">Activate</button></div>
+  </div>
+  <div class="panel pad" style="margin-top:13px"><div class="eyebrow">Architecture</div><h2 style="font-size:18px">Customer event → Agent → Decision Engine → Approval → Tool → CRM → Outcome</h2><p style="font-size:9px;color:var(--muted)">Future connectors can include Google Workspace, Gmail, Sheets, Drive, Calendar, n8n, Supabase/PostgreSQL, CRM and customer-support platforms. No live credentials are embedded here.</p></div>
+</div>
+
+<div class="page" id="page-reports">
+  <div class="eyebrow">Output / Reports</div><h1 class="section-title">Customer Intelligence Reports</h1><p class="section-sub">Generate decision-ready support, retention and customer-success summaries from the current workspace.</p>
+  <div class="grid three" style="margin-top:18px">
+    <div class="panel insight"><div class="eyebrow">Executive</div><h2>Customer Health Brief</h2><p>Portfolio health, retention exposure, major signals and decisions.</p><button class="purple" onclick="generateReport('Customer Health Brief')">Generate</button></div>
+    <div class="panel insight"><div class="eyebrow">Support</div><h2>Support Operations Report</h2><p>Backlog, response time, escalation themes and knowledge gaps.</p><button class="ghost" onclick="generateReport('Support Operations Report')">Generate</button></div>
+    <div class="panel insight"><div class="eyebrow">Retention</div><h2>Retention & Expansion Report</h2><p>At-risk accounts, save actions, expansion candidates and outcomes.</p><button class="ghost" onclick="generateReport('Retention & Expansion Report')">Generate</button></div>
+  </div>
+  <div class="panel pad" style="margin-top:13px"><div class="eyebrow">Latest generated</div><h2 id="reportTitle">Weekly Customer Intelligence Brief</h2><p id="reportBody" style="font-size:10px;color:var(--muted);line-height:1.7">Customer health remains strong overall. The highest priority is protecting 12 high-value accounts while converting 28 positive expansion signals into human-reviewed opportunities.</p></div>
+</div>
+
+<div class="page" id="page-sources">
+  <div class="eyebrow">System / Data</div><h1 class="section-title">Data Source Center</h1><p class="section-sub">Connect the systems that power customer support and retention intelligence. Demo buttons only simulate connection states.</p>
+  <div class="grid three" style="margin-top:18px">
+    <div class="panel insight"><div class="eyebrow">Google Workspace</div><h2>Gmail</h2><span class="badge">API READY</span><p>Customer communications and approved support intelligence.</p><button class="ghost" onclick="connectSource('Gmail')">Connect</button></div>
+    <div class="panel insight"><div class="eyebrow">Google Workspace</div><h2>Google Sheets</h2><span class="badge good">READY</span><p>Customer records, support logs and operational tables.</p><button class="ghost" onclick="connectSource('Google Sheets')">Connect</button></div>
+    <div class="panel insight"><div class="eyebrow">Google Workspace</div><h2>Drive / Docs</h2><span class="badge">API READY</span><p>Policies, knowledge, SOPs and approved customer materials.</p><button class="ghost" onclick="connectSource('Google Drive / Docs')">Connect</button></div>
+    <div class="panel insight"><div class="eyebrow">Automation</div><h2>n8n</h2><span class="badge">API READY</span><p>Workflow orchestration, routing and agent tool execution.</p><button class="ghost" onclick="connectSource('n8n')">Configure</button></div>
+    <div class="panel insight"><div class="eyebrow">Database</div><h2>Supabase / PostgreSQL</h2><span class="badge">API READY</span><p>Customer memory, events, metrics, actions and audit logs.</p><button class="ghost" onclick="connectSource('Supabase / PostgreSQL')">Configure</button></div>
+    <div class="panel insight"><div class="eyebrow">CRM / Support</div><h2>CRM & Helpdesk</h2><span class="badge">FUTURE</span><p>Accounts, tickets, conversations, lifecycle and commercial context.</p><button class="ghost" onclick="connectSource('CRM / Helpdesk')">Configure</button></div>
+  </div>
+</div>
+
+<div class="page" id="page-agents">
+  <div class="eyebrow">System / Agents</div><h1 class="section-title">AI Agent Control</h1><p class="section-sub">Observe the specialized intelligence layer and its handoffs.</p>
+  <div class="grid three" style="margin-top:18px">
+    <div class="panel pad"><span class="badge good">ONLINE</span><h2>Support Copilot Agent</h2><p style="font-size:9px;color:var(--muted)">Conversation summary, response drafting, next-best-action support.</p></div>
+    <div class="panel pad"><span class="badge good">ONLINE</span><h2>Customer Health Agent</h2><p style="font-size:9px;color:var(--muted)">Combines adoption, support, sentiment and value signals.</p></div>
+    <div class="panel pad"><span class="badge good">ONLINE</span><h2>Retention Intelligence Agent</h2><p style="font-size:9px;color:var(--muted)">Detects risk, investigates causes and prepares intervention actions.</p></div>
+    <div class="panel pad"><span class="badge">READY</span><h2>Escalation Agent</h2><p style="font-size:9px;color:var(--muted)">Routes critical cases and prepares human context.</p></div>
+    <div class="panel pad"><span class="badge">READY</span><h2>Knowledge Agent</h2><p style="font-size:9px;color:var(--muted)">Finds repeated questions and proposes knowledge improvements.</p></div>
+    <div class="panel pad"><span class="badge">READY</span><h2>Customer Growth Agent</h2><p style="font-size:9px;color:var(--muted)">Identifies save, expansion and education opportunities.</p></div>
+  </div>
+  <div class="panel pad" style="margin-top:13px"><div class="eyebrow">Control boundary</div><h2 style="font-size:18px">What the agent knows · what it can do · what requires approval</h2><p style="font-size:9px;color:var(--muted);line-height:1.7">Frontend demo only. Production actions should be authenticated, role-based, auditable and executed through a secure backend. Never expose API keys, service-role credentials, OAuth secrets or production tokens in this HTML.</p></div>
+</div>
+
+<div class="page" id="page-analyst">
+  <div class="eyebrow">Command / AI Analyst</div><h1 class="section-title">Ask OrionPulse</h1><p class="section-sub">Ask questions about customer support, retention, customer health and the next best action.</p>
+  <div class="grid two" style="margin-top:18px">
+    <div class="panel chat"><div class="chat-messages" id="chatMessages"><div class="msg ai"><b>OrionPulse</b><br>I can analyze demo customer signals, explain likely causes, prioritize interventions and prepare actions. I will clearly distinguish demo data from connected production data.</div></div><div class="chat-input"><input id="chatInput" placeholder="Ask: Which customers need attention today?" onkeydown="if(event.key==='Enter')askAI()"><button class="purple" onclick="askAI()">Ask</button></div></div>
+    <div class="panel pad"><div class="eyebrow">Suggested questions</div><div class="list" style="margin-top:10px">
+      <button class="ghost" onclick="askPreset('Which customers need attention today?')">Which customers need attention today?</button>
+      <button class="ghost" onclick="askPreset('Why are customers becoming at risk?')">Why are customers becoming at risk?</button>
+      <button class="ghost" onclick="askPreset('What is our biggest retention opportunity?')">What is our biggest retention opportunity?</button>
+      <button class="ghost" onclick="askPreset('What should support leadership focus on today?')">What should support leadership focus on today?</button>
+      <button class="ghost" onclick="askPreset('Which support themes should become knowledge articles?')">Which support themes should become knowledge articles?</button>
+    </div><div class="signal" style="margin-top:15px"><b>Trust layer</b><p>Confidence, evidence, unknowns, last updated time, source and human approval state should be visible in production.</p></div></div>
+  </div>
+</div>
+
+<footer class="footer"><div><strong>ORIONPULSE</strong><br><span>PRECISION IS THE NEW LUXURY.</span></div><div>INFORMATION → INTELLIGENCE → DECISION → ACTION → RESULT → LEARNING</div><div>service@orionpulse.co.in · +91 98629 03690</div></footer>
+</section>
+</main>
+</div>
+
+<div class="drawer" id="drawer"><div class="drawer-panel"><button class="close" onclick="closeDrawer()">✕</button><div id="drawerContent"></div></div></div>
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal"><button class="close" onclick="closeModal()">✕</button><div id="modalContent"></div></div></div>
+<div class="command" id="command"><input id="commandInput" placeholder="Search commands..." oninput="filterCommands()"><div class="commands" id="commands"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const pages=[...document.querySelectorAll('.page')];
+const navButtons=[...document.querySelectorAll('.nav button')];
+function navigate(page){
+  pages.forEach(p=>p.classList.toggle('active',p.id==='page-'+page));
+  navButtons.forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+  document.getElementById('sidebar').classList.remove('open');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+navButtons.forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open')}
+document.getElementById('themeBtn').onclick=()=>{const d=document.documentElement;d.dataset.theme=d.dataset.theme==='dark'?'light':'dark';localStorage.setItem('op-theme',d.dataset.theme)};
+if(localStorage.getItem('op-theme')==='dark')document.documentElement.dataset.theme='dark';
+
+function showToast(text){const t=document.getElementById('toast');t.textContent=text;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
+function openInsight(title,body){
+ document.getElementById('drawerContent').innerHTML=`<div class="eyebrow">AI CUSTOMER INTELLIGENCE</div><h1 style="font-size:28px;letter-spacing:-.04em;margin:8px 0">${title}</h1><p style="font-size:11px;color:var(--muted);line-height:1.7">${body}</p><div class="signal"><b>Confidence</b><p>91% · Demo evidence set</p></div><div class="signal"><b>Unknowns</b><p>Production integrations are not connected in this standalone demo.</p></div><div class="signal"><b>Human approval</b><p>Required before external commitments, credits, refunds, pricing exceptions or sensitive customer actions.</p></div><button class="purple" onclick="createAction('${title.replace(/'/g,'')}');closeDrawer()">Create action</button>`;
+ document.getElementById('drawer').classList.add('open')
+}
+function closeDrawer(){document.getElementById('drawer').classList.remove('open')}
+function closeModal(){document.getElementById('modalBackdrop').classList.remove('open')}
+function createAction(name){
+ document.getElementById('modalContent').innerHTML=`<div class="eyebrow">ACTION CREATED · DEMO MODE</div><h1 style="font-size:27px;letter-spacing:-.04em;margin:8px 0">Human approval queue</h1><p style="font-size:11px;color:var(--muted);line-height:1.7"><b>${name}</b> has been prepared as an action. No external system has been modified.</p><div class="signal"><b>Status</b><p>Requires Approval</p></div><div class="signal"><b>Audit event</b><p>action_created → approval_required</p></div><button class="accent" onclick="closeModal();showToast('Action queued for approval')">Done</button>`;
+ document.getElementById('modalBackdrop').classList.add('open')
+}
+function generateBrief(){
+ document.getElementById('modalContent').innerHTML=`<div class="eyebrow">ORIONPULSE AI · CUSTOMER BRIEF</div><h1 style="font-size:28px;letter-spacing:-.04em;margin:8px 0">Today's customer intelligence</h1><div class="signal"><b>Health</b><p>Portfolio health is 87/100. Overall customer conditions are positive.</p></div><div class="signal" style="border-left-color:var(--danger)"><b>Risk</b><p>12 high-value accounts show combined retention risk signals representing ₹18.4L of modeled exposure.</p></div><div class="signal"><b>Opportunity</b><p>28 customers show expansion intent and should enter a human-reviewed commercial queue.</p></div><div class="signal"><b>Decision</b><p>Prioritize retention interventions, reduce support backlog concentration and convert recurring support themes into knowledge improvements.</p></div><button class="purple" onclick="closeModal();navigate('decisions')">Open Decision Center</button>`;
+ document.getElementById('modalBackdrop').classList.add('open')
+}
+function generateReport(type){
+ document.getElementById('reportTitle').textContent=type;
+ document.getElementById('reportBody').textContent='Generated in Demo Mode. The report summarizes customer health, support friction, retention exposure, expansion signals and recommended actions. Production reports should be generated from authenticated connected data sources.';
+showToast(type+' generated')
+}
+function connectSource(name){showToast(name+' connection flow opened · Demo Mode')}
+function toggleAutomation(btn,name){btn.textContent=btn.textContent==='Pause'?'Resume':'Pause';showToast(name+' '+(btn.textContent==='Pause'?'active':'paused')+' · Demo Mode')}
+function copilotAsk(){
+ const input=document.getElementById('copilotInput');const q=input.value.trim();if(!q)return;
+ const box=document.getElementById('copilotMessages');box.insertAdjacentHTML('beforeend',`<div class="msg user">${escapeHTML(q)}</div>`);
+ setTimeout(()=>box.insertAdjacentHTML('beforeend',`<div class="msg ai"><b>OrionPulse recommendation</b><br>Based on the demo context, first classify intent, verify customer history and identify whether the issue requires human approval. I would prepare a concise response, surface evidence and route the action without making unsupported promises.</div>`),350);input.value='';box.scrollTop=box.scrollHeight
+}
+function askAI(){
+ const input=document.getElementById('chatInput');const q=input.value.trim();if(!q)return;
+ const box=document.getElementById('chatMessages');box.insertAdjacentHTML('beforeend',`<div class="msg user">${escapeHTML(q)}</div>`);
+ setTimeout(()=>{let answer='The strongest current signal is concentrated retention risk: declining usage combined with unresolved support friction. The next step is evidence review followed by a human-approved intervention. This is Demo Mode data.';if(/knowledge|article|question/i.test(q))answer='Repeated questions around billing, permissions and advanced workflows are the strongest knowledge opportunities. Create article drafts, validate them with a human and measure whether repeat contacts fall.';if(/opportunity|expansion/i.test(q))answer='28 customers show expansion signals. Prioritize accounts with strong product value, positive sentiment and explicit expansion language, then route them to a human commercial review.';box.insertAdjacentHTML('beforeend',`<div class="msg ai"><b>OrionPulse</b><br>${answer}</div>`);box.scrollTop=box.scrollHeight},400);input.value=''
+}
+function askPreset(q){document.getElementById('chatInput').value=q;askAI()}
+function escapeHTML(s){return s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
+
+const commands=[
+ ['Command Center','command'],['Customer Intelligence','customers'],['Conversation Intelligence','conversations'],['Retention Intelligence','retention'],['Support Copilot','copilot'],['Customer Health','health'],['Save & Expansion','opportunities'],['Decision Center','decisions'],['Knowledge Center','knowledge'],['Automations','automation'],['Reports','reports'],['Data Sources','sources'],['Agent Control','agents'],['Ask OrionPulse','analyst']
+];
+function renderCommands(list=commands){document.getElementById('commands').innerHTML=list.map(([n,p])=>`<button onclick="navigate('${p}');closeCommand()">${n}</button>`).join('')}
+function openCommand(){renderCommands();document.getElementById('command').classList.add('open');document.getElementById('commandInput').focus()}
+function closeCommand(){document.getElementById('command').classList.remove('open')}
+function filterCommands(){const q=document.getElementById('commandInput').value.toLowerCase();renderCommands(commands.filter(x=>x[0].toLowerCase().includes(q)))}
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openCommand()}if(e.key==='Escape'){closeCommand();closeDrawer();closeModal()}});
+document.getElementById('globalSearch').addEventListener('focus',openCommand);
+renderCommands();
+</script>
+</body>
+</html>
